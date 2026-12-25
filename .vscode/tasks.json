@@ -1,0 +1,156 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "CUPID 数据分析",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "-m",
+        "src.inspect_data"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "CUPID 数据测试",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "CUPID 分析与测试",
+      "dependsOrder": "sequence",
+      "dependsOn": [
+        "CUPID 数据分析",
+        "CUPID 数据测试"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "CUPID 运行 BM25",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "-m",
+        "src.run_bm25"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "CUPID 标签与 BM25",
+      "dependsOrder": "sequence",
+      "dependsOn": [
+        "CUPID 运行 BM25",
+        "CUPID 数据测试"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "CUPID 运行三组基线",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "-m",
+        "src.run_baselines"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "CUPID 生成对比图",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "-m",
+        "src.plot_baselines"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "CUPID 三组基线对比",
+      "dependsOrder": "sequence",
+      "dependsOn": [
+        "CUPID 运行三组基线",
+        "CUPID 生成对比图",
+        "CUPID 数据测试"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "CUPID 开发集选参",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "-m",
+        "src.tune_rerank"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "CUPID 评测重排序",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "-m",
+        "src.run_rerank"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "CUPID 重排序对比图",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "-m",
+        "src.plot_rerank"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "CUPID 第四阶段重排序",
+      "dependsOrder": "sequence",
+      "dependsOn": [
+        "CUPID 开发集选参",
+        "CUPID 评测重排序",
+        "CUPID 重排序对比图",
+        "CUPID 数据测试"
+      ],
+      "problemMatcher": []
+    }
+  ]
+}
