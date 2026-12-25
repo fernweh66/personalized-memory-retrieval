@@ -1,0 +1,52 @@
+{
+  "revision": "f6e5fdae9b31f2b400d6ceb281a6a6760cc00309",
+  "sha256": "6d68af09f7fbe52df0a3bd621604104696d0f481f166be5c06dd65bbb089aaae",
+  "counts": {
+    "match": 1514,
+    "other_context": 4032,
+    "different_preference": 502
+  },
+  "unique_dialogues": 3024,
+  "varying_relevance": 502,
+  "inconsistent_history_annotations": 0,
+  "nonstandard_positive_counts": {
+    "15": [
+      1,
+      3,
+      5,
+      7
+    ]
+  },
+  "splits": {
+    "pilot": {
+      "queries": 30,
+      "pairs": 240,
+      "positives": 60,
+      "groups": {
+        "changing": 10,
+        "contrastive": 10,
+        "consistent": 10
+      }
+    },
+    "dev": {
+      "queries": 150,
+      "pairs": 1200,
+      "positives": 300,
+      "groups": {
+        "changing": 50,
+        "contrastive": 50,
+        "consistent": 50
+      }
+    },
+    "holdout": {
+      "queries": 606,
+      "pairs": 4848,
+      "positives": 1214,
+      "groups": {
+        "changing": 202,
+        "contrastive": 202,
+        "consistent": 202
+      }
+    }
+  }
+}
